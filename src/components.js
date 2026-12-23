@@ -4,12 +4,13 @@ import App from './App.vue'
 
 import Hello from './components/hello/Hello.vue'
 
-const XApp = defineCustomElement(App, {
-  configureApp: app => {
-    app.use(router)
-  },
-})
-customElements.define('x-app', XApp)
+customElements.define(
+  'x-app',
+  defineCustomElement(App, {
+    configureApp: app => {
+      app.use(router)
+    },
+  }),
+)
 
-const XHello = defineCustomElement(Hello)
-customElements.define('x-hello', XHello)
+customElements.define('x-hello', defineCustomElement(Hello))
